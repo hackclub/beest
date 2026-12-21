@@ -9,8 +9,8 @@
 		"preview": "vite preview",
 		"start": "bun build/index.js",
 		"prepare": "svelte-kit sync || echo ''",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.check.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.check.json --watch",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check .",
 		"format": "prettier --write ."
 	},
@@ -20,7 +20,6 @@
 	"devDependencies": {
 		"@sveltejs/adapter-node": "6.0.7",
 		"@sveltejs/kit": "3.5.3",
-		"@sveltejs/ts-content-mapper": "^0.2.1",
 		"@sveltejs/vite-plugin-svelte": "7.4.0",
 		"@types/canvas-confetti": "1.9.0",
 		"@types/d3-scale": "4.0.9",
@@ -29,7 +28,7 @@
 		"prettier-plugin-svelte": "4.2.0",
 		"svelte": "5.63.0",
 		"svelte-check": "4.8.1",
-		"typescript": "7.1.2",
+		"typescript": "6.0.3",
 		"vite": "8.4.5"
 	},
 	"dependencies": {

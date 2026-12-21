@@ -8,7 +8,7 @@ updates:
       bun:
         patterns: ['*']
     ignore:
-      # the nest cli needs the typescript 6 compiler api
+      # the nest cli needs the typescript 6 compiler api, and the dhi bun image (1.4) cannot run sveltekit's typescript 7 sync
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
