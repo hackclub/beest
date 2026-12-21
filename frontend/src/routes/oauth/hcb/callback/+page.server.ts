@@ -14,9 +14,9 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
 	cookies.delete('hcb_oauth_state', { path: '/' });
 
 	if (!code || !state || !storedState) {
-		const oauthError =
-			url.searchParams.get('error_description') ?? url.searchParams.get('error');
-		if (oauthError) console.error(`HCB OAuth error from provider: ${oauthError}`);
+		// only the short error code; the free-text description is attacker-controlled
+		const providerError = url.searchParams.get('error');
+		if (providerError) console.error(`HCB OAuth error from provider: ${/^[a-z_]{1,64}$/.test(providerError) ? providerError : 'unrecognized'}`);
 		return { error: 'HCB connection could not be completed. Please try again.' };
 	}
 

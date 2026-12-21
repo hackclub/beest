@@ -18,10 +18,10 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
 	}
 
 	if (!code || !state) {
-		const oauthError =
-			url.searchParams.get('error_description') ?? url.searchParams.get('error');
-		if (oauthError) {
-			console.error(`Hackatime OAuth error: ${oauthError}`);
+		// only the short error code; the free-text description is attacker-controlled
+		const providerError = url.searchParams.get('error');
+		if (providerError) {
+			console.error(`Hackatime OAuth error: ${/^[a-z_]{1,64}$/.test(providerError) ? providerError : 'unrecognized'}`);
 		}
 		return { error: 'Hackatime connection could not be completed. Please try again.' };
 	}

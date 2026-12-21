@@ -29,6 +29,15 @@ interface GoogleCalendarEventsPage {
   nextPageToken?: string;
 }
 
+const HTML_ENTITIES: Record<string, string> = {
+  nbsp: ' ',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  '#39': "'",
+};
+
 /**
  * Read-only integration with the Google Calendar API backing the public
  * /schedule page. The calendar must be public and the key a plain API key
@@ -134,16 +143,14 @@ export class EventScheduleService {
   /** Google Calendar descriptions are HTML; the schedule renders plain text. */
   private static stripHtml(html: string | undefined): string | null {
     if (!html) return null;
-    const text = html
-      .replace(/<br\s*\/?>/gi, '\n')
-      .replace(/<\/p>/gi, '\n')
-      .replace(/<[^>]*>/g, '')
-      .replace(/&nbsp;/g, ' ')
-      .replace(/&amp;/g, '&')
-      .replace(/&lt;/g, '<')
-      .replace(/&gt;/g, '>')
-      .replace(/&quot;/g, '"')
-      .replace(/&#39;/g, "'")
+    let text = html.replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n');
+    let previous: string;
+    do {
+      previous = text;
+      text = text.replace(/<[^>]*>/g, '');
+    } while (text !== previous);
+    text = text
+      .replace(/&(nbsp|amp|lt|gt|quot|#39);/g, (_, entity: string) => HTML_ENTITIES[entity])
       .trim();
     return text || null;
   }

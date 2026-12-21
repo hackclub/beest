@@ -15,9 +15,10 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
 
 	if (!code || !state) {
 		// Log the provider's error server-side only
-		const oauthError = url.searchParams.get('error_description') ?? url.searchParams.get('error');
-		if (oauthError) {
-			console.error(`OAuth error from provider: ${oauthError}`);
+		// only the short error code; the free-text description is attacker-controlled
+		const providerError = url.searchParams.get('error');
+		if (providerError) {
+			console.error(`OAuth error from provider: ${/^[a-z_]{1,64}$/.test(providerError) ? providerError : 'unrecognized'}`);
 		}
 		return { error: 'Authentication could not be completed. Please try again.' };
 	}

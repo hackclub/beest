@@ -16,7 +16,7 @@ import { Order } from '../entities/order.entity';
 import { AuditLogService } from '../audit-log/audit-log.service';
 import { ShopService } from '../shop/shop.service';
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
 // Refresh proactively when the access token has under this long to live.
 const EXPIRY_SKEW_MS = 60 * 1000;
 // Default grant value: $5 per pipe spent. Used when HCB_CENTS_PER_PIPE is unset.
