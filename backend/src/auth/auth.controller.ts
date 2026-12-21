@@ -34,8 +34,9 @@ export class AuthController {
 
   @Post('dev-login')
   async devLogin(@Body() body: { email?: string }) {
-    if (process.env.NODE_ENV === 'production') {
-      throw new ForbiddenException('Dev login not available in production');
+    // admin guards trust the jwt email, so this must stay off unless explicitly enabled
+    if (process.env.ENABLE_DEV_LOGIN !== 'true') {
+      throw new ForbiddenException('Dev login not available');
     }
     const email = body.email || 'mrketanartist13@gmail.com';
     return this.authService.devLogin(email);
