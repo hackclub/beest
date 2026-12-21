@@ -4,9 +4,6 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    # matches bunfig minimumReleaseAge, newer versions fail to resolve
-    cooldown:
-      default-days: 7
     groups:
       bun:
         patterns: ['*']
