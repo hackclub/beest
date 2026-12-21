@@ -70,5 +70,5 @@ export const GET: RequestHandler = async ({ url, cookies }) => {
 
 	cookies.set('oauth_state', state, cookieOpts);
 
-	redirect(302, authorizeUrl);
+	redirect(302, authorizeUrl, { external: ['https://auth.hackclub.com'] });
 };

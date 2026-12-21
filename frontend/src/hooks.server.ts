@@ -12,7 +12,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	const host = event.request.headers.get('host');
 	if (host === 'beast.hackclub.com') {
 		const target = `https://beest.hackclub.com${event.url.pathname}${event.url.search}`;
-		throw redirect(308, target);
+		throw redirect(308, target, { external: ['https://beest.hackclub.com'] });
 	}
 
 	if (isBackendPath(event.url.pathname)) {

@@ -49,5 +49,5 @@ export const POST: RequestHandler = async ({ cookies }) => {
 		maxAge: 600
 	});
 
-	redirect(302, authorizeUrl);
+	redirect(302, authorizeUrl, { external: ['https://hackatime.hackclub.com'] });
 };

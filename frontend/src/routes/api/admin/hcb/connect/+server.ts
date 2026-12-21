@@ -48,5 +48,5 @@ export const GET: RequestHandler = async ({ cookies }) => {
 		maxAge: 600
 	});
 
-	redirect(302, url);
+	redirect(302, url, { external: ['https://hcb.hackclub.com'] });
 };
