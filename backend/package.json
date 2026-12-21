@@ -20,11 +20,11 @@
     "migration:revert": "bun --bun typeorm migration:revert -d src/data-source.ts"
   },
   "dependencies": {
-    "@nestjs/common": "12.6.3",
+    "@nestjs/common": "12.7.4",
     "@nestjs/config": "12.1.1",
-    "@nestjs/core": "12.6.3",
+    "@nestjs/core": "12.7.4",
     "@nestjs/jwt": "12.0.5",
-    "@nestjs/platform-express": "12.6.3",
+    "@nestjs/platform-express": "12.7.4",
     "@nestjs/schedule": "12.0.4",
     "@nestjs/throttler": "6.8.0",
     "@nestjs/typeorm": "12.0.3",
@@ -33,7 +33,7 @@
     "helmet": "9.0.0",
     "jsonwebtoken": "9.0.3",
     "pg": "8.23.1",
-    "puppeteer": "26.1.0",
+    "puppeteer": "26.3.0",
     "qrcode": "1.5.4",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
@@ -44,18 +44,18 @@
     "@eslint/js": "10.0.1",
     "@nestjs/cli": "12.0.15",
     "@nestjs/schematics": "12.0.17",
-    "@nestjs/testing": "12.6.3",
-    "@types/bun": "1.4.5",
+    "@nestjs/testing": "12.7.4",
+    "@types/bun": "1.5.0",
     "@types/express": "5.0.6",
     "@types/jsonwebtoken": "9.0.10",
     "@types/node": "26.6.12",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-prettier": "5.5.7",
-    "globals": "17.15.0",
+    "globals": "17.15.1",
     "prettier": "3.10.3",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0"
+    "typescript-eslint": "8.77.0"
   },
   "overrides": {
     "multer": ">=2.2.0"

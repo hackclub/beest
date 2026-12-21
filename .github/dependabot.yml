@@ -8,7 +8,7 @@ updates:
       bun:
         patterns: ['*']
     ignore:
-      # @nestjs/schematics and svelte-check need typescript 6
+      # the nest cli needs the typescript 6 compiler api
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
