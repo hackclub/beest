@@ -5,7 +5,7 @@ import type { RequestHandler } from './$types';
 const BACKEND_URL = env.BACKEND_URL ?? 'http://127.0.0.1:3001';
 
 export const GET: RequestHandler = async ({ url, cookies }) => {
-	const email = url.searchParams.get('email') ?? 'mrketanartist13@gmail.com';
+	const email = url.searchParams.get('email') ?? undefined;
 	let devRedirectTo: string | null = null;
 
 	// Development login is opt-in so local development does not silently log
