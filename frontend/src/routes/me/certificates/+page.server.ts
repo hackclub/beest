@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { proxyWithRefresh } from '$lib/server/auth';
-import { env } from '$env/dynamic/private';
+import { env } from '$lib/server/env';
 
 const BACKEND_URL = env.BACKEND_URL ?? 'http://localhost:3001';
 

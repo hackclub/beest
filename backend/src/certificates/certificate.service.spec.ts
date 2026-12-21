@@ -350,7 +350,7 @@ describe('CertificateService', () => {
 
       const cert = await service.generateCertificateForOrder('order-grant-31');
 
-      expect(cert).toBe(existingCert);
+      expect<unknown>(cert).toBe(existingCert);
       expect(certificateRepo.save).not.toHaveBeenCalled();
       expect(auditLogService.log).not.toHaveBeenCalled();
     });

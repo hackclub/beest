@@ -327,7 +327,7 @@ export class HcbService {
   /** Prefill values for the grant popup. The suggested amount is just a default. */
   async buildPrefill(orderId: string): Promise<CardGrantPrefill> {
     if (!this.orgId) throw new ServiceUnavailableException('HCB org is not configured');
-    const order = await this.orderRepo.findOne({ where: { id: orderId }, relations: ['user'] });
+    const order = await this.orderRepo.findOne({ where: { id: orderId }, relations: { user: true } });
     if (!order) throw new NotFoundException('Order not found');
 
     const suggested =
@@ -409,7 +409,7 @@ export class HcbService {
     // so a slightly stale read is fine; the locked re-read still guards money.
     const orderForChecks = await this.orderRepo.findOne({
       where: { id: orderId },
-      relations: ['user', 'shopItem'],
+      relations: { user: true, shopItem: true },
     });
     if (!orderForChecks) throw new NotFoundException('Order not found');
     const ownerEmail = (orderForChecks.user?.email ?? '').trim().toLowerCase();
@@ -611,7 +611,7 @@ export class HcbService {
     opts: { oneTimeUse?: boolean; preAuthorizationRequired?: boolean },
     admin: GrantAdmin,
   ): Promise<BulkGrantResult> {
-    const order = await this.orderRepo.findOne({ where: { id: orderId }, relations: ['user', 'shopItem'] });
+    const order = await this.orderRepo.findOne({ where: { id: orderId }, relations: { user: true, shopItem: true } });
     if (!order) {
       return { orderId, itemName: '', ok: false, error: 'Order not found' };
     }

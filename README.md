@@ -31,17 +31,17 @@ cd beest
 # Start the database
 docker compose -f docker-compose.dev.yml up -d
 
+bun install
+
 # Backend
 cd backend
-npm install
 cp .env.example .env   # fill in credentials
-npm run migration:run
-npm run start:dev       # runs on :3001
+bun run migration:run
+bun run start:dev       # runs on :3001
 
 # Frontend (in a second terminal)
 cd frontend
-npm install
-npm run dev             # runs on :5173
+bun run dev             # runs on :5173
 ```
 
 ## Environment Variables
@@ -84,15 +84,9 @@ BACKEND_URL=http://localhost:3001
 
 ## Deployment
 
-### Docker Compose
+### Dockerfile
 
-```bash
-docker compose up --build
-```
-
-### Dockerfile (standalone)
-
-Both `backend/` and `frontend/` have their own multi-stage Dockerfiles (Node 22 Alpine). Point `DATABASE_URL` at your PostgreSQL instance and set all backend env vars.
+The root `Dockerfile` builds one image that runs both apps on bun (`start.ts`). The frontend listens on 3000 and forwards `/api/health`, `/api/sidekick` and `/api/internal/*` to the backend on 3001. Point `DATABASE_URL` at your PostgreSQL instance and set all backend env vars; migrations run at boot.
 
 | Service | Internal Port |
 |---------|---------------|

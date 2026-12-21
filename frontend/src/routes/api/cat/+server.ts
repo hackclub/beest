@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { env } from '$lib/server/env';
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 

@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+backend/dist
+frontend/build
+**/.svelte-kit
+.git
+.github
+**/.env*
+*.log
+.DS_Store
+asset pack
+docs
+**/*.tsbuildinfo

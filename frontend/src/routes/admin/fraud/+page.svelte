@@ -2,7 +2,7 @@
 	import { onMount, tick } from 'svelte';
 	import '@fontsource/opendyslexic/400.css';
 
-	let { data } = $props<{ data: { role?: string; auditSvcUrl: string } }>();
+	let { data }: { data: { role?: string; auditSvcUrl: string } } = $props();
 	const isSuperAdmin = $derived(data?.role === 'Super Admin');
 
 	// Private audit service — the heartbeat timeline + editor/extension breakdown

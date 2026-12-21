@@ -90,7 +90,7 @@ export class ShopService {
   private async ensureUserCountry(userId: string): Promise<string | null> {
     const user = await this.userRepo.findOne({
       where: { id: userId },
-      select: ['id', 'country', 'hasAddress', 'hcaSub'],
+      select: { id: true, country: true, hasAddress: true, hcaSub: true },
     });
     if (!user) return null;
     if (user.country) return user.country;
@@ -126,7 +126,7 @@ export class ShopService {
     message: { text: string; blocks: Record<string, unknown>[] },
   ): void {
     this.userRepo
-      .findOne({ where: { id: userId }, select: ['slackId'] })
+      .findOne({ where: { id: userId }, select: { slackId: true } })
       .then((u) => {
         if (u?.slackId) {
           return this.slackNotify.dm(u.slackId, message.text, message.blocks);
@@ -321,7 +321,7 @@ export class ShopService {
   async listActive(userId: string) {
     const rows = await this.shopRepo.find({
       where: { isActive: true },
-      select: ['id', 'name', 'description', 'detailedDescription', 'imageUrl', 'priceHours', 'regionalPrices', 'stock', 'sortOrder', 'isFeatured', 'isSuperFeatured', 'isBlackMarket', 'estimatedShip'],
+      select: { id: true, name: true, description: true, detailedDescription: true, imageUrl: true, priceHours: true, regionalPrices: true, stock: true, sortOrder: true, isFeatured: true, isSuperFeatured: true, isBlackMarket: true, estimatedShip: true },
     });
     const country = await this.ensureUserCountry(userId);
 
@@ -476,7 +476,7 @@ export class ShopService {
       );
 
       // Sync purchase date to Airtable for Loops
-      this.userRepo.findOne({ where: { id: userId }, select: ['email'] }).then((u) => {
+      this.userRepo.findOne({ where: { id: userId }, select: { email: true } }).then((u) => {
         if (u?.email) this.rsvpService.updateDateField(u.email, 'Loops - beestPurchasedItem');
       });
 
@@ -488,7 +488,7 @@ export class ShopService {
       const ticketItemId = this.configService.get<string>('ATTEND_TICKET_SHOP_ITEM_ID');
       if (ticketItemId && shopItemId === ticketItemId) {
         this.userRepo
-          .findOne({ where: { id: userId }, select: ['email', 'name'] })
+          .findOne({ where: { id: userId }, select: { email: true, name: true } })
           .then(async (u) => {
             if (!u?.email) return;
             const invited = await this.attendService.inviteParticipant(u.email, u.name);
@@ -515,7 +515,7 @@ export class ShopService {
   async getPipes(userId: string): Promise<number> {
     const user = await this.userRepo.findOne({
       where: { id: userId },
-      select: ['id', 'pipes'],
+      select: { id: true, pipes: true },
     });
     return user?.pipes ?? 0;
   }
@@ -525,7 +525,7 @@ export class ShopService {
     const orders = await this.orderRepo.find({
       where: { userId },
       order: { createdAt: 'DESC' },
-      select: ['id', 'itemName', 'quantity', 'pipesSpent', 'status', 'certificateRequested', 'createdAt'],
+      select: { id: true, itemName: true, quantity: true, pipesSpent: true, status: true, certificateRequested: true, createdAt: true },
     });
     return orders;
   }
@@ -568,7 +568,7 @@ export class ShopService {
     const updates = await this.fulfillmentRepo.find({
       where: { userId },
       order: { createdAt: 'DESC' },
-      relations: ['order'],
+      relations: { order: true },
     });
     return updates.map((u) => ({
       id: u.id,
@@ -680,7 +680,7 @@ export class ShopService {
   async listItemBuyers(shopItemId: string) {
     const item = await this.shopRepo.findOne({
       where: { id: shopItemId },
-      select: ['id', 'name'],
+      select: { id: true, name: true },
     });
     if (!item) throw new NotFoundException('Shop item not found');
 
@@ -756,7 +756,7 @@ export class ShopService {
     // word the notifications accordingly. Cosmetic, so read outside the lock.
     const preRead = await this.orderRepo.findOne({
       where: { id: orderId },
-      relations: ['shopItem'],
+      relations: { shopItem: true },
     });
     const isGrant = !!preRead?.shopItem?.isGrant;
 
@@ -795,7 +795,7 @@ export class ShopService {
       );
 
       // Sync fulfillment date to Airtable for Loops
-      this.userRepo.findOne({ where: { id: order.userId }, select: ['email'] }).then((u) => {
+      this.userRepo.findOne({ where: { id: order.userId }, select: { email: true } }).then((u) => {
         if (u?.email) this.rsvpService.updateDateField(u.email, 'Loops - beestFulfilledOrder');
       });
 

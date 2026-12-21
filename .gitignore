@@ -32,3 +32,6 @@ Thumbs.db
 # One-off / local scripts
 /scripts/
 backend/scripts/
+
+# TypeScript incremental state
+*.tsbuildinfo

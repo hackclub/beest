@@ -3,7 +3,7 @@
 	import '@fontsource/opendyslexic/400.css';
 	import TimelapsePanel from '$lib/components/admin/TimelapsePanel.svelte';
 
-	let { data } = $props<{ data: { role?: string; auditSvcUrl: string } }>();
+	let { data }: { data: { role?: string; auditSvcUrl: string } } = $props();
 	const isSuperAdmin = $derived(data?.role === 'Super Admin');
 
 	// Private audit service — the heartbeat timeline + anomaly heuristics live in

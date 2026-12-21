@@ -53,7 +53,7 @@ export class IdentityService {
     if (opts.userId) {
       const user = await this.userRepo.findOne({
         where: { id: opts.userId },
-        select: ['identityOverride'],
+        select: { identityOverride: true },
       });
       if (user?.identityOverride === 'eligible' || user?.identityOverride === 'ineligible') {
         return user.identityOverride;

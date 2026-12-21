@@ -28,7 +28,7 @@ export class OnboardingBackfillService implements OnModuleInit {
 
     const hackatimeUsers = await this.userRepo.find({
       where: { hackatimeToken: Not(IsNull()) },
-      select: ['id', 'email'],
+      select: { id: true, email: true },
     });
     const projectUserIds = new Set(
       (await this.projectRepo.createQueryBuilder('p')
@@ -37,7 +37,7 @@ export class OnboardingBackfillService implements OnModuleInit {
     );
 
     const onboardedCandidates = await this.userRepo.find({
-      select: ['id', 'email', 'hackatimeToken', 'twoEmails'],
+      select: { id: true, email: true, hackatimeToken: true, twoEmails: true },
     });
     const onboardedUsers = onboardedCandidates.filter(
       (u) => u.email && (u.hackatimeToken || u.twoEmails || projectUserIds.has(u.id)),

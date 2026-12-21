@@ -39,7 +39,7 @@ export class OnboardingController {
     const user = (req as any).user;
     const dbUser = await this.userRepo.findOne({
       where: { hcaSub: user.sub },
-      select: ['email'],
+      select: { email: true },
     });
     if (dbUser?.email) {
       this.rsvpService.updateDateField(dbUser.email, 'Loops - beestOnboarded');
@@ -62,7 +62,7 @@ export class OnboardingController {
     try {
       const dbUser = await this.userRepo.findOne({
         where: { hcaSub: user.sub },
-        select: ['email', 'twoEmails'],
+        select: { email: true, twoEmails: true },
       });
       if (dbUser?.twoEmails) {
         // User confirmed they use a different email on Slack — skip email lookup
@@ -85,7 +85,7 @@ export class OnboardingController {
     if (hackatime && slackDone && project) {
       const dbUserForSync = await this.userRepo.findOne({
         where: { hcaSub: user.sub },
-        select: ['email'],
+        select: { email: true },
       });
       if (dbUserForSync?.email) {
         this.rsvpService.updateDateField(dbUserForSync.email, 'Loops - beestCompletedTutorial');

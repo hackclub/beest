@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import { getAuthenticatedUser } from '$lib/server/auth';
-import { env } from '$env/dynamic/private';
+import { env } from '$lib/server/env';
 import type { PageServerLoad } from './$types';
 
 const BACKEND_URL = env.BACKEND_URL ?? 'http://localhost:3001';

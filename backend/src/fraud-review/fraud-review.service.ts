@@ -185,7 +185,7 @@ export class FraudReviewService implements OnApplicationBootstrap, OnApplication
   private async submitOne(row: FraudReview): Promise<void> {
     const project = await this.projectRepo.findOne({
       where: { id: row.projectId },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!project || !project.user) {
       this.logger.warn(
@@ -391,7 +391,7 @@ export class FraudReviewService implements OnApplicationBootstrap, OnApplication
   ): Promise<void> {
     const project = await this.projectRepo.findOne({
       where: { id: row.projectId },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!project) return;
 
@@ -479,7 +479,7 @@ export class FraudReviewService implements OnApplicationBootstrap, OnApplication
   private async completeApproval(row: FraudReview): Promise<void> {
     const project = await this.projectRepo.findOne({
       where: { id: row.projectId },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!project) return;
 
@@ -691,7 +691,7 @@ export class FraudReviewService implements OnApplicationBootstrap, OnApplication
 
     const user = await this.userRepo.findOne({
       where: { id: project.userId },
-      select: ['id', 'hackatimeUserId'],
+      select: { id: true, hackatimeUserId: true },
     });
     const htUserId = user?.hackatimeUserId;
     if (!htUserId) return out;

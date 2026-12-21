@@ -215,7 +215,7 @@ export class HackatimeService implements OnModuleInit {
   async isConnected(userId: string): Promise<boolean> {
     const user = await this.userRepo.findOne({
       where: { hcaSub: userId },
-      select: ['hackatimeToken'],
+      select: { hackatimeToken: true },
     });
     return !!user?.hackatimeToken;
   }
@@ -549,7 +549,7 @@ export class HackatimeService implements OnModuleInit {
   async getProjectNames(userId: string): Promise<string[]> {
     const user = await this.userRepo.findOne({
       where: { hcaSub: userId },
-      select: ['hackatimeToken'],
+      select: { hackatimeToken: true },
     });
 
     if (!user?.hackatimeToken) {
@@ -601,7 +601,7 @@ export class HackatimeService implements OnModuleInit {
   ): Promise<{ name: string; totalSeconds: number }[]> {
     const user = await this.userRepo.findOne({
       where: { hcaSub: userId },
-      select: ['hackatimeToken'],
+      select: { hackatimeToken: true },
     });
 
     if (!user?.hackatimeToken) {
@@ -671,7 +671,7 @@ export class HackatimeService implements OnModuleInit {
 
     const user = await this.userRepo.findOne({
       where: { hcaSub: userId },
-      select: ['hackatimeToken'],
+      select: { hackatimeToken: true },
     });
 
     if (!user?.hackatimeToken) {
@@ -752,7 +752,7 @@ export class HackatimeService implements OnModuleInit {
   async onModuleInit() {
     const needsBackfill = await this.userRepo.find({
       where: { hackatimeUserId: IsNull() },
-      select: ['id', 'hcaSub', 'hackatimeToken', 'hackatimeUserId'],
+      select: { id: true, hcaSub: true, hackatimeToken: true, hackatimeUserId: true },
     }).then((users) => users.filter((u) => !!u.hackatimeToken));
     if (needsBackfill.length === 0) return;
 

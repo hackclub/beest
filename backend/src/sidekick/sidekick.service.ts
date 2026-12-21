@@ -177,7 +177,7 @@ export class SidekickService {
     const orderedIds = idRows.map((r) => r.id);
 
     const loaded = orderedIds.length
-      ? await this.projectRepo.find({ where: { id: In(orderedIds) }, relations: ['user'] })
+      ? await this.projectRepo.find({ where: { id: In(orderedIds) }, relations: { user: true } })
       : [];
     // find() ignores the id ordering, so restore the queue order we computed.
     const byId = new Map(loaded.map((p) => [p.id, p]));
@@ -321,13 +321,13 @@ export class SidekickService {
         }),
       this.reviewRepo.find({
         where: { projectId: project.id },
-        relations: ['reviewer', 'returnedBy'],
+        relations: { reviewer: true, returnedBy: true },
         order: { createdAt: 'ASC' },
       }),
       // Internal comments included — this endpoint is reviewer-facing only.
       this.commentRepo.find({
         where: { projectId: project.id },
-        relations: ['user'],
+        relations: { user: true },
         order: { createdAt: 'ASC' },
       }),
     ]);
@@ -456,7 +456,7 @@ export class SidekickService {
     }
     const project = await this.projectRepo.findOne({
       where: { id: submission.projectId },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!project) throw new NotFoundException('Project not found for this ship.');
 
@@ -1129,7 +1129,7 @@ export class SidekickService {
     requireString(projectId, 'projectId');
     const project = await this.projectRepo.findOne({
       where: { id: projectId },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!project) {
       throw new NotFoundException(`No project found with ID ${projectId}.`);
@@ -1141,7 +1141,7 @@ export class SidekickService {
     requireString(orderId, 'orderId');
     const order = await this.orderRepo.findOne({
       where: { id: orderId },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!order) throw new NotFoundException(`No order found with ID ${orderId}.`);
     return order;
@@ -1212,7 +1212,7 @@ export class SidekickService {
     const rows = await this.fulfillmentRepo.find({
       where: { orderId: In(orderIds) },
       order: { createdAt: 'DESC' },
-      select: ['orderId', 'message', 'createdAt'],
+      select: { orderId: true, message: true, createdAt: true },
     });
     const latest = new Map<string, string>();
     for (const row of rows) {

@@ -33,12 +33,12 @@ export class AuditLogService {
       this.auditLogRepo.findOne({
         where: { userId, action: 'admin_ban' },
         order: { createdAt: 'DESC' },
-        select: ['createdAt'],
+        select: { createdAt: true },
       }),
       this.auditLogRepo.findOne({
         where: { userId, action: 'hackatime_ownership_failed' },
         order: { createdAt: 'DESC' },
-        select: ['createdAt'],
+        select: { createdAt: true },
       }),
     ]);
     if (!lastManualBan) return false; // never manually banned
@@ -51,7 +51,7 @@ export class AuditLogService {
       where: { userId },
       order: { createdAt: 'DESC' },
       take: limit,
-      select: ['id', 'action', 'label', 'createdAt'],
+      select: { id: true, action: true, label: true, createdAt: true },
     });
   }
 

@@ -214,19 +214,19 @@ export class AdminService implements OnApplicationBootstrap {
       this.projectRepo.find({
         where: { userId },
         order: { createdAt: 'DESC' },
-        select: ['id', 'name', 'status', 'projectType', 'createdAt'],
+        select: { id: true, name: true, status: true, projectType: true, createdAt: true },
       }),
       this.orderRepo.find({
         where: { userId },
         order: { createdAt: 'DESC' },
-        select: ['id', 'itemName', 'quantity', 'pipesSpent', 'status', 'createdAt'],
+        select: { id: true, itemName: true, quantity: true, pipesSpent: true, status: true, createdAt: true },
       }),
       this.sessionRepo.count({ where: { userId } }),
       this.auditLogRepo.find({
         where: { userId },
         order: { createdAt: 'DESC' },
         take: 50,
-        select: ['id', 'action', 'label', 'createdAt'],
+        select: { id: true, action: true, label: true, createdAt: true },
       }),
       user.email
         ? this.rsvpService.getPerms(user.email).catch(() => null)
@@ -274,7 +274,7 @@ export class AdminService implements OnApplicationBootstrap {
         { nickname: In(hostValues) },
         { name: In(hostValues) },
       ],
-      select: ['hcaSub', 'slackId', 'name', 'nickname', 'email'],
+      select: { hcaSub: true, slackId: true, name: true, nickname: true, email: true },
     });
     const slackDisplayNames = new Map<string, string | null>();
     await Promise.all(
@@ -489,7 +489,7 @@ export class AdminService implements OnApplicationBootstrap {
     //    and we must not let one such order abort the whole ban flow.
     const pendingOrders = await this.orderRepo.find({
       where: { userId, status: 'pending', hcbCardGrantId: IsNull(), siloGrantId: IsNull() },
-      select: ['id'],
+      select: { id: true },
     });
     for (const order of pendingOrders) {
       await this.shopService.refundOrder(order.id, { adminId });
@@ -590,7 +590,7 @@ export class AdminService implements OnApplicationBootstrap {
     if (process.env.NODE_ENV !== 'production') return;
     const queued = await this.projectRepo.find({
       where: { status: In(['unreviewed', 'fraud_pending']) },
-      relations: ['user'],
+      relations: { user: true },
     });
     const owners = new Map<string, User>();
     for (const project of queued) {
@@ -633,7 +633,7 @@ export class AdminService implements OnApplicationBootstrap {
   ) {
     const project = await this.projectRepo.findOne({
       where: { id: projectId },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!project) throw new NotFoundException('Project not found');
     if (project.userId === reviewerId) {
@@ -727,7 +727,7 @@ export class AdminService implements OnApplicationBootstrap {
     // Re-read for an accurate audit label (the value moved under the lock).
     const after = await this.userRepo.findOne({
       where: { id: userId },
-      select: ['pipes'],
+      select: { pipes: true },
     });
     const next = after?.pipes ?? 0;
     const current = next - delta;
@@ -1203,7 +1203,7 @@ export class AdminService implements OnApplicationBootstrap {
   async listAllProjects(isSuperAdmin: boolean) {
     const projects = await this.projectRepo.find({
       order: { createdAt: 'DESC' },
-      relations: ['user'],
+      relations: { user: true },
     });
 
     const statusCounts = {
@@ -1306,7 +1306,7 @@ export class AdminService implements OnApplicationBootstrap {
   ) {
     const project = await this.projectRepo.findOne({
       where: { id: projectId },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!project) throw new NotFoundException('Project not found');
     if (project.userId === reviewerId) {
@@ -1515,7 +1515,7 @@ export class AdminService implements OnApplicationBootstrap {
         : (
             await this.userRepo.findOne({
               where: { id: reviewerId },
-              select: ['name'],
+              select: { name: true },
             })
           )?.name ?? null;
       const dmInput = {
@@ -1617,7 +1617,7 @@ export class AdminService implements OnApplicationBootstrap {
   async resyncProjectToAirtable(projectId: string, reviewerId: string) {
     const project = await this.projectRepo.findOne({
       where: { id: projectId },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!project) throw new NotFoundException('Project not found');
     if (project.status !== 'approved') {
@@ -1714,7 +1714,7 @@ export class AdminService implements OnApplicationBootstrap {
     const reviews = await this.reviewRepo.find({
       where: { projectId },
       order: { createdAt: 'DESC' },
-      relations: ['reviewer'],
+      relations: { reviewer: true },
     });
 
     return reviews.map((r) => ({
@@ -2025,7 +2025,7 @@ export class AdminService implements OnApplicationBootstrap {
 
     const project = await this.projectRepo.findOne({
       where: { id: projectId },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!project) throw new NotFoundException('Project not found');
 
@@ -2358,7 +2358,7 @@ export class AdminService implements OnApplicationBootstrap {
 
     const projects = await this.projectRepo.find({
       where: { status: 'unreviewed' },
-      relations: ['user'],
+      relations: { user: true },
     });
     const projectCount = projects.length;
 
@@ -3035,7 +3035,7 @@ export class AdminService implements OnApplicationBootstrap {
   }> {
     const order = await this.orderRepo.findOne({
       where: { id: orderId },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!order) throw new NotFoundException('Order not found');
  

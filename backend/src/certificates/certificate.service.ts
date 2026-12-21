@@ -45,7 +45,7 @@ export class CertificateService {
   ): Promise<Certificate | null> {
     const order = await this.orderRepo.findOne({
       where: { id: orderId },
-      relations: ['user', 'shopItem'],
+      relations: { user: true, shopItem: true },
     });
 
     if (!order) {
@@ -77,7 +77,7 @@ export class CertificateService {
       // All grant types share one aggregate certificate for this user.
       const userOrders = await this.orderRepo.find({
         where: { userId: order.userId, status: 'fulfilled' },
-        relations: ['shopItem'],
+        relations: { shopItem: true },
       });
 
       const matchingGrantOrders = userOrders.filter((o) => {
@@ -206,7 +206,7 @@ export class CertificateService {
     // --- Non-grant order certificate logic ---
     const userOrders = await this.orderRepo.find({
       where: { userId: order.userId, status: 'fulfilled' },
-      relations: ['shopItem'],
+      relations: { shopItem: true },
     });
     const matchingNormalOrders = userOrders.filter(
       (candidate) =>
@@ -319,7 +319,7 @@ export class CertificateService {
   async syncCertificatesForUser(userId: string): Promise<void> {
     const fulfilledOrders = await this.orderRepo.find({
       where: { userId, status: 'fulfilled', certificateRequested: true },
-      select: ['id'],
+      select: { id: true },
     });
 
     if (!fulfilledOrders.length) {

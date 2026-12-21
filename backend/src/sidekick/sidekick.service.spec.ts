@@ -802,6 +802,6 @@ describe('SidekickController', () => {
   });
 
   it('defaults input to an empty object', async () => {
-    await expect(controller().handle({ action: 'HEALTH_CHECK' })).resolves.toEqual({ ok: true });
+    await expect<Promise<unknown>>(controller().handle({ action: 'HEALTH_CHECK' })).resolves.toEqual({ ok: true });
   });
 });

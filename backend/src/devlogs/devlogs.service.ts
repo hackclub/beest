@@ -111,7 +111,7 @@ export class DevlogsService {
     const rows = await this.devlogRepo.find({
       where: { projectId },
       order: { createdAt: 'ASC' },
-      relations: ['user'],
+      relations: { user: true },
     });
     const lookouts = await this.lookoutService.findForDevlogs(
       rows.map((d) => d.id),
@@ -146,7 +146,7 @@ export class DevlogsService {
   async buildDevlogsExport(projectId: string): Promise<string> {
     const project = await this.projectRepo.findOne({
       where: { id: projectId },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!project) throw new NotFoundException('Project not found');
 
@@ -332,7 +332,7 @@ export class DevlogsService {
 
     const project = await this.projectRepo.findOne({
       where: { id: trimmed, userId },
-      select: ['id', 'name'],
+      select: { id: true, name: true },
     });
     if (!project) {
       throw new BadRequestException('projectId not found or not yours');

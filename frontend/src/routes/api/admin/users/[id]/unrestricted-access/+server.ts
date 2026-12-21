@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { env } from '$lib/server/env';
 import { proxyWithRefresh } from '$lib/server/auth';
 import type { RequestHandler } from './$types';
 

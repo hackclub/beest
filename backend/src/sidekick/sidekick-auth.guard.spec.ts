@@ -50,7 +50,7 @@ describe('SidekickAuthGuard', () => {
   it('responds with the protocol error body', () => {
     try {
       guard('s3cret').canActivate(ctxWith('Bearer nope'));
-      fail('expected UnauthorizedException');
+      throw new Error('expected UnauthorizedException');
     } catch (err) {
       expect((err as UnauthorizedException).getResponse()).toMatchObject({
         error: 'UNAUTHORIZED',

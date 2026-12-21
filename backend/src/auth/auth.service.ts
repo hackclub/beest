@@ -329,7 +329,7 @@ export class AuthService {
     const hash = createHash('sha256').update(refreshToken).digest('hex');
     const session = await this.sessionRepo.findOne({
       where: { refreshTokenHash: hash },
-      relations: ['user'],
+      relations: { user: true },
     });
 
     if (!session || session.expiresAt < new Date()) {
@@ -468,7 +468,7 @@ export class AuthService {
   async getIntentStatus(userId: string): Promise<{ needsPrompt: boolean }> {
     const user = await this.userRepo.findOne({
       where: { id: userId },
-      select: ['id', 'intent'],
+      select: { id: true, intent: true },
     });
     return { needsPrompt: !!user && !user.intent };
   }

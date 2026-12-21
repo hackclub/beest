@@ -42,7 +42,7 @@ export class HcaService {
   async getIdentity(hcaSub: string): Promise<HcaIdentity | null> {
     const user = await this.userRepo.findOne({
       where: { hcaSub },
-      select: ['id', 'hcaAccessToken', 'hcaRefreshToken'],
+      select: { id: true, hcaAccessToken: true, hcaRefreshToken: true },
     });
 
     if (!user?.hcaAccessToken) {

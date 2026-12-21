@@ -275,7 +275,7 @@ export class ProjectsController {
     // The Hack Club Auth id from the row, never the JWT's `sub`: not every
     // token Beest signs carries it there (the dev login puts the user id in
     // `sub`), and Crescent hands the project only to the account it names.
-    const owner = await this.userRepo.findOne({ where: { id: userId }, select: ['id', 'hcaSub'] });
+    const owner = await this.userRepo.findOne({ where: { id: userId }, select: { id: true, hcaSub: true } });
     if (!owner?.hcaSub) throw new UnauthorizedException('No user identity');
 
     const token = signCrescentTransfer(crescentTransferClaims(project, owner.hcaSub), secret);
@@ -301,14 +301,14 @@ export class ProjectsController {
     // Verify the project belongs to the authenticated user
     const project = await this.projectRepo.findOne({
       where: { id, userId },
-      select: ['id', 'status'],
+      select: { id: true, status: true },
     });
     if (!project) throw new UnauthorizedException('Project not found');
 
     const reviews = await this.reviewRepo.find({
       where: { projectId: id },
       order: { createdAt: 'DESC' },
-      relations: ['reviewer', 'submission'],
+      relations: { reviewer: true, submission: true },
     });
 
     // Never expose internal notes to the user. 'returned' rows are first-pass

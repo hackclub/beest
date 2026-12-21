@@ -30,7 +30,7 @@ export class LapseController {
   async getTimelapses(@Param('id', ParseUUIDPipe) id: string) {
     const project = await this.projectRepo.findOne({
       where: { id },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!project) throw new NotFoundException('Project not found');
 

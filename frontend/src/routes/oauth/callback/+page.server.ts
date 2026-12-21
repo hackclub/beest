@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import { env } from '$lib/server/env';
 import { AUTH_TOKEN_MAX_AGE } from '$lib/server/auth';
 import type { PageServerLoad } from './$types';
 

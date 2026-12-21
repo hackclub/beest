@@ -108,7 +108,7 @@ export class AuditService {
   async mintIframeContext(projectId: string): Promise<{ ctx: string }> {
     const project = await this.projectRepo.findOne({
       where: { id: projectId },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!project) throw new NotFoundException('Project not found');
 
@@ -162,7 +162,7 @@ export class AuditService {
     // does (it issues several queries per project for the full review history).
     const projects = await this.projectRepo.find({
       where: { id: In(ids) },
-      relations: ['user'],
+      relations: { user: true },
     });
     const projectById = new Map(projects.map((p) => [p.id, p]));
 
@@ -245,7 +245,7 @@ export class AuditService {
   ): Promise<{ success: true }> {
     const project = await this.projectRepo.findOne({
       where: { id: projectId },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!project) throw new NotFoundException('Project not found');
     if (project.userId === reviewer.id) {
@@ -337,7 +337,7 @@ export class AuditService {
     }
     const projects = await this.projectRepo.find({
       where: { id: In(ids) },
-      relations: ['user'],
+      relations: { user: true },
     });
     projects.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
 
@@ -572,7 +572,7 @@ export class AuditService {
   ): Promise<{ success: true }> {
     const project = await this.projectRepo.findOne({
       where: { id: projectId },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!project) throw new NotFoundException('Project not found');
     // An auditor must never decide on their own project — matches the
@@ -824,7 +824,7 @@ export class AuditService {
         ? (
             await this.userRepo.findOne({
               where: { id: priorApproval.reviewerId },
-              select: ['name'],
+              select: { name: true },
             })
           )?.name ?? null
         : null;

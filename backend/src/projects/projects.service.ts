@@ -86,7 +86,7 @@ export class ProjectsService {
     if (PROGRAM_CLOSED) {
       const creator = await this.userRepo.findOne({
         where: { id: userId },
-        select: ['unrestrictedAccess'],
+        select: { unrestrictedAccess: true },
       });
       if (!creator?.unrestrictedAccess) {
         throw new ForbiddenException(PROGRAM_CLOSED_CREATE_MESSAGE);
@@ -158,7 +158,7 @@ export class ProjectsService {
 
     // Sync DetailedProject funnel stage when a Hackatime project is linked
     if (hackatimeProjectName.length > 0) {
-      this.userRepo.findOne({ where: { id: userId }, select: ['email'] }).then((u) => {
+      this.userRepo.findOne({ where: { id: userId }, select: { email: true } }).then((u) => {
         if (u?.email) this.rsvpService.updateDateField(u.email, 'Loops - beestDetailedProject');
       });
     }
@@ -182,7 +182,7 @@ export class ProjectsService {
   async getQueuePosition(projectId: string, userId: string) {
     const project = await this.projectRepo.findOne({
       where: { id: projectId, userId },
-      select: ['id', 'status'],
+      select: { id: true, status: true },
     });
     if (!project) throw new NotFoundException('Project not found');
     if (project.status !== 'unreviewed') {
@@ -194,7 +194,7 @@ export class ProjectsService {
     const sub = await this.submissionRepo.findOne({
       where: { projectId, status: 'unreviewed' },
       order: { createdAt: 'DESC' },
-      select: ['createdAt'],
+      select: { createdAt: true },
     });
     if (!sub) return { total, position: total };
 
@@ -239,28 +239,7 @@ export class ProjectsService {
     const projects = await this.projectRepo.find({
       where: { userId },
       order: { createdAt: 'DESC' },
-      select: [
-        'id',
-        'name',
-        'description',
-        'projectType',
-        'codeUrl',
-        'readmeUrl',
-        'demoUrl',
-        'screenshot1Url',
-        'screenshot2Url',
-        'hackatimeProjectName',
-        'status',
-        'isUpdate',
-        'isGolden',
-        'otherHcProgram',
-        'aiUse',
-        'overrideHours',
-        'pipesGranted',
-        'changesRequestedAt',
-        'createdAt',
-        'updatedAt',
-      ],
+      select: { id: true, name: true, description: true, projectType: true, codeUrl: true, readmeUrl: true, demoUrl: true, screenshot1Url: true, screenshot2Url: true, hackatimeProjectName: true, status: true, isUpdate: true, isGolden: true, otherHcProgram: true, aiUse: true, overrideHours: true, pipesGranted: true, changesRequestedAt: true, createdAt: true, updatedAt: true },
     });
 
     // A fraud_pending project carries a not-yet-finalised first-pass approval
@@ -273,7 +252,7 @@ export class ProjectsService {
       const pendingSub = await this.submissionRepo.findOne({
         where: { projectId: p.id, status: 'unreviewed' },
         order: { createdAt: 'DESC' },
-        select: ['id', 'overrideHours'],
+        select: { id: true, overrideHours: true },
       });
       const pendingDelta = pendingSub?.overrideHours ?? 0;
       if (pendingDelta > 0) {
@@ -535,7 +514,7 @@ export class ProjectsService {
 
         // Sync DetailedProject funnel stage when a Hackatime project is linked
         if (validated.length > 0) {
-          this.userRepo.findOne({ where: { id: userId }, select: ['email'] }).then((u) => {
+          this.userRepo.findOne({ where: { id: userId }, select: { email: true } }).then((u) => {
             if (u?.email) this.rsvpService.updateDateField(u.email, 'Loops - beestDetailedProject');
           });
         }
@@ -615,7 +594,7 @@ export class ProjectsService {
       );
 
       // Sync submission date to Airtable for Loops
-      this.userRepo.findOne({ where: { id: userId }, select: ['email'] }).then((u) => {
+      this.userRepo.findOne({ where: { id: userId }, select: { email: true } }).then((u) => {
         if (u?.email) this.rsvpService.updateDateField(u.email, 'Loops - beestShippedProject');
       });
 
@@ -686,7 +665,7 @@ export class ProjectsService {
     project: { name: string; codeUrl: string | null; demoUrl: string | null },
   ): void {
     this.userRepo
-      .findOne({ where: { id: userId }, select: ['slackId'] })
+      .findOne({ where: { id: userId }, select: { slackId: true } })
       .then((u) => {
         if (!u?.slackId) return;
         const msg = shipSubmittedDm({
@@ -753,7 +732,7 @@ export class ProjectsService {
     // is known-bad but the work itself should still go through normal review.
     const submitter = await this.userRepo.findOne({
       where: { id: userId },
-      select: ['unrestrictedAccess'],
+      select: { unrestrictedAccess: true },
     });
     const unrestricted = submitter?.unrestrictedAccess ?? false;
 
@@ -826,14 +805,14 @@ export class ProjectsService {
   async getSubmissions(projectId: string, userId: string) {
     const project = await this.projectRepo.findOne({
       where: { id: projectId, userId },
-      select: ['id'],
+      select: { id: true },
     });
     if (!project) throw new NotFoundException('Project not found');
 
     return this.submissionRepo.find({
       where: { projectId },
       order: { createdAt: 'DESC' },
-      select: ['id', 'changeDescription', 'minHoursConfirmed', 'status', 'createdAt'],
+      select: { id: true, changeDescription: true, minHoursConfirmed: true, status: true, createdAt: true },
     });
   }
 
@@ -906,7 +885,7 @@ export class ProjectsService {
     const comments = await this.commentRepo.find({
       where: { projectId, isInternal: false },
       order: { createdAt: 'ASC' },
-      relations: ['user'],
+      relations: { user: true },
     });
 
     return comments.map((c) => ({
@@ -922,7 +901,7 @@ export class ProjectsService {
     // Verify the project exists and is approved
     const project = await this.projectRepo.findOne({
       where: { id: projectId, status: 'approved' },
-      select: ['id'],
+      select: { id: true },
     });
     if (!project) throw new NotFoundException('Project not found');
 
@@ -945,7 +924,7 @@ export class ProjectsService {
   async deleteComment(commentId: string, userId: string, userEmail: string) {
     const comment = await this.commentRepo.findOne({
       where: { id: commentId },
-      relations: ['project'],
+      relations: { project: true },
     });
     if (!comment) throw new NotFoundException('Comment not found');
 
@@ -1007,7 +986,7 @@ export class ProjectsService {
 
     const user = await this.userRepo.findOne({
       where: { id: userId },
-      select: ['submissionExtensionUntil', 'unrestrictedAccess'],
+      select: { submissionExtensionUntil: true, unrestrictedAccess: true },
     });
     if (user?.unrestrictedAccess) return;
     if (hasActiveSubmissionExtension(user?.submissionExtensionUntil)) return;
@@ -1028,7 +1007,7 @@ export class ProjectsService {
   async getSubmissionWindow(userId: string) {
     const user = await this.userRepo.findOne({
       where: { id: userId },
-      select: ['submissionExtensionUntil', 'unrestrictedAccess'],
+      select: { submissionExtensionUntil: true, unrestrictedAccess: true },
     });
     const extended = hasActiveSubmissionExtension(user?.submissionExtensionUntil);
     const unrestricted = user?.unrestrictedAccess ?? false;
@@ -1052,7 +1031,7 @@ export class ProjectsService {
   private async requireShipEligibility(userId: string): Promise<void> {
     const user = await this.userRepo.findOne({
       where: { id: userId },
-      select: ['email', 'slackId'],
+      select: { email: true, slackId: true },
     });
     const status = await this.identityService.getStatus({
       userId,

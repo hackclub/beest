@@ -1,0 +1,5 @@
+{
+	"name": "beest-monorepo",
+	"private": true,
+	"workspaces": ["backend", "frontend"]
+}

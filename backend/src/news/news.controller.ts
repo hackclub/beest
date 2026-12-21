@@ -16,7 +16,7 @@ export class NewsController {
   async list() {
     return this.newsRepo.find({
       order: { displayDate: 'DESC', createdAt: 'DESC' },
-      select: ['id', 'text', 'displayDate'],
+      select: { id: true, text: true, displayDate: true },
     });
   }
 }

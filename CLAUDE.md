@@ -4,28 +4,28 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Beest is the "You Ship We Ship" platform behind https://beest.hackclub.com — a hackathon site where participants sign in, submit projects, receive review feedback, and spend earned currency in a shop. It's a two-app monorepo (no root workspace tooling): `backend/` (NestJS) and `frontend/` (SvelteKit). Each has its own `package.json` and is installed/built/run independently.
+Beest is the "You Ship We Ship" platform behind https://beest.hackclub.com — a hackathon site where participants sign in, submit projects, receive review feedback, and spend earned currency in a shop. It's a two-app monorepo (no root workspace tooling): `backend/` (NestJS) and `frontend/` (SvelteKit). Each has its own `package.json`; they are bun workspaces sharing one root `bun.lock`, and production runs both in one container via the root `Dockerfile` + `start.ts`.
 
 ## Commands
 
 Run these from within `backend/` or `frontend/` respectively — there is no root package script.
 
 **Backend** (`cd backend`):
-- `npm run start:dev` — dev server with watch, port 3001
-- `npm test` — Jest unit tests (`*.spec.ts`)
-- `npx jest src/sidekick/sidekick.service.spec.ts` — run a single test file
-- `npm run lint` / `npm run format` — ESLint (autofix) / Prettier
-- `npm run build` — `nest build`
-- `npm run migration:generate -- src/migrations/<Name>` — generate a migration from entity diff
-- `npm run migration:run` / `npm run migration:revert` — apply / undo migrations
+- `bun run start:dev` — dev server with watch, port 3001
+- `bun run test` — `bun test` unit tests (`*.spec.ts`)
+- `bun test src/sidekick/sidekick.service.spec.ts` — run a single test file
+- `bun run lint` / `bun run format` — ESLint (autofix) / Prettier
+- `bun run build` — `nest build`
+- `bun run migration:generate src/migrations/<Name>` — generate a migration from entity diff
+- `bun run migration:run` / `bun run migration:revert` — apply / undo migrations
 
 **Frontend** (`cd frontend`):
-- `npm run dev` — Vite dev server, port 5173
-- `npm run check` — `svelte-check` type checking (this repo's "test" — there is no test runner)
-- `npm run lint` / `npm run format` — Prettier check / write
-- `npm run build`
+- `bun run dev` — Vite dev server, port 5173
+- `bun run check` — `svelte-check` type checking (this repo's "test" — there is no test runner)
+- `bun run lint` / `bun run format` — Prettier check / write
+- `bun run build`
 
-CI (`.github/workflows/ci.yml`) runs backend `npm test` + `npm run build`, and frontend `npm run build` only. Node 22.
+CI (`.github/workflows/ci.yml`) runs backend `bun run test` + `bun run build`, and frontend `bun run check` + `bun run build`. Bun workspace: run `bun install` once at the repo root (never npm).
 
 Local DB: `docker compose -f docker-compose.dev.yml up -d` from repo root, then set `DATABASE_URL` in `backend/.env` (copy from `backend/.env.example`).
 

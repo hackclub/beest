@@ -61,7 +61,7 @@ export class SiloService {
 
     const order = await this.orderRepo.findOne({
       where: { id: orderId },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!order) throw new NotFoundException('Order not found');
 
@@ -98,7 +98,7 @@ export class SiloService {
     // critical error log (transactionResult isn't assigned on failure).
     const orderForRecipient = await this.orderRepo.findOne({
       where: { id: orderId },
-      relations: ['user'],
+      relations: { user: true },
     });
     if (!orderForRecipient) throw new NotFoundException('Order not found');
     const recipientEmail = (orderForRecipient?.user?.email ?? '').trim().toLowerCase();
